@@ -239,6 +239,9 @@ Examples:
 A good tutorial:
 - https://regex.sketchengine.eu/tutorial.html
 
+
+<!--for future reuse: maybe also include spelling suggestions and levenstein at this point?-->
+
 ---
 ## Grammar correction
 
