@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Simplified neural network for detecting sunglasses</title>
+  <desc id="desc">Six pixel-value input neurons connect by straight sloping lines to four hidden neurons, which connect to one output neuron labelled Sunglasses?</desc>
+  <defs>
+    <style>
+      .heading { font: 700 25px Arial, Helvetica, sans-serif; fill: #17233c; text-anchor: middle; }
+      .subheading { font: 16px Arial, Helvetica, sans-serif; fill: #61708a; text-anchor: middle; }
+      .edge { stroke: #95a3b8; stroke-width: 2; opacity: .58; }
+      .edge-output { stroke: #62728d; stroke-width: 2.5; opacity: .78; }
+      .input { fill: #eaf3ff; stroke: #3578c8; stroke-width: 3; }
+      .hidden { fill: #f0eafe; stroke: #7758c8; stroke-width: 3; }
+      .output { fill: #e9f8ef; stroke: #2f9461; stroke-width: 3.5; }
+      .node-text { font: 700 20px Arial, Helvetica, sans-serif; fill: #17233c; text-anchor: middle; dominant-baseline: middle; }
+      .output-main { font: 700 21px Arial, Helvetica, sans-serif; fill: #153d2a; text-anchor: middle; }
+      .output-small { font: 16px Arial, Helvetica, sans-serif; fill: #37624d; text-anchor: middle; }
+      .note { font: 16px Arial, Helvetica, sans-serif; fill: #61708a; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#ffffff"/>
+
+  <text class="heading" x="190" y="58">Input layer</text>
+  <text class="subheading" x="190" y="86">pixel values</text>
+  <text class="heading" x="600" y="58">Hidden layer</text>
+  <text class="subheading" x="600" y="86">combines the inputs</text>
+  <text class="heading" x="1010" y="58">Output layer</text>
+  <text class="subheading" x="1010" y="86">final decision</text>
+
+  <!-- Straight input-to-hidden connections. Nodes cover the line ends. -->
+  <g aria-label="Weighted connections from the input layer to the hidden layer">
+    <line class="edge" x1="190" y1="150" x2="600" y2="190"/><line class="edge" x1="190" y1="150" x2="600" y2="310"/><line class="edge" x1="190" y1="150" x2="600" y2="430"/><line class="edge" x1="190" y1="150" x2="600" y2="550"/>
+    <line class="edge" x1="190" y1="240" x2="600" y2="190"/><line class="edge" x1="190" y1="240" x2="600" y2="310"/><line class="edge" x1="190" y1="240" x2="600" y2="430"/><line class="edge" x1="190" y1="240" x2="600" y2="550"/>
+    <line class="edge" x1="190" y1="330" x2="600" y2="190"/><line class="edge" x1="190" y1="330" x2="600" y2="310"/><line class="edge" x1="190" y1="330" x2="600" y2="430"/><line class="edge" x1="190" y1="330" x2="600" y2="550"/>
+    <line class="edge" x1="190" y1="420" x2="600" y2="190"/><line class="edge" x1="190" y1="420" x2="600" y2="310"/><line class="edge" x1="190" y1="420" x2="600" y2="430"/><line class="edge" x1="190" y1="420" x2="600" y2="550"/>
+    <line class="edge" x1="190" y1="510" x2="600" y2="190"/><line class="edge" x1="190" y1="510" x2="600" y2="310"/><line class="edge" x1="190" y1="510" x2="600" y2="430"/><line class="edge" x1="190" y1="510" x2="600" y2="550"/>
+    <line class="edge" x1="190" y1="600" x2="600" y2="190"/><line class="edge" x1="190" y1="600" x2="600" y2="310"/><line class="edge" x1="190" y1="600" x2="600" y2="430"/><line class="edge" x1="190" y1="600" x2="600" y2="550"/>
+  </g>
+
+  <!-- Straight hidden-to-output connections. -->
+  <g aria-label="Weighted connections from the hidden layer to the output layer">
+    <line class="edge-output" x1="600" y1="190" x2="1010" y2="370"/>
+    <line class="edge-output" x1="600" y1="310" x2="1010" y2="370"/>
+    <line class="edge-output" x1="600" y1="430" x2="1010" y2="370"/>
+    <line class="edge-output" x1="600" y1="550" x2="1010" y2="370"/>
+  </g>
+
+  <!-- Input neurons -->
+  <g aria-label="Six example pixel inputs">
+    <circle class="input" cx="190" cy="150" r="34"/><text class="node-text" x="190" y="150">0.1</text>
+    <circle class="input" cx="190" cy="240" r="34"/><text class="node-text" x="190" y="240">0.2</text>
+    <circle class="input" cx="190" cy="330" r="34"/><text class="node-text" x="190" y="330">0.9</text>
+    <circle class="input" cx="190" cy="420" r="34"/><text class="node-text" x="190" y="420">1.0</text>
+    <circle class="input" cx="190" cy="510" r="34"/><text class="node-text" x="190" y="510">0.4</text>
+    <circle class="input" cx="190" cy="600" r="34"/><text class="node-text" x="190" y="600">0.1</text>
+  </g>
+
+  <!-- Hidden neurons -->
+  <g aria-label="Four hidden neurons">
+    <circle class="hidden" cx="600" cy="190" r="38"/><text class="node-text" x="600" y="190">H₁</text>
+    <circle class="hidden" cx="600" cy="310" r="38"/><text class="node-text" x="600" y="310">H₂</text>
+    <circle class="hidden" cx="600" cy="430" r="38"/><text class="node-text" x="600" y="430">H₃</text>
+    <circle class="hidden" cx="600" cy="550" r="38"/><text class="node-text" x="600" y="550">H₄</text>
+  </g>
+
+  <!-- Output neuron -->
+  <g aria-label="One output neuron">
+    <circle class="output" cx="1010" cy="370" r="82"/>
+    <text class="output-main" x="1010" y="360">Sunglasses?</text>
+    <text class="output-small" x="1010" y="390">value from 0 to 1</text>
+  </g>
+
+  <text class="note" x="600" y="686">Each straight line is a weighted connection.</text>
+</svg>

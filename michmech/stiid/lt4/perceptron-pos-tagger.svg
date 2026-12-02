@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+  <title id="title">A perceptron predicting a verb part-of-speech tag</title>
+  <desc id="desc">Five input features pass through learned positive or negative weights into a perceptron. The perceptron combines the evidence and produces a strong score for the verb tag.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 600 28px Arial, Helvetica, sans-serif; fill: #172033; }
+      .column { font: 600 16px Arial, Helvetica, sans-serif; fill: #334155; }
+      .label { font: 16px Arial, Helvetica, sans-serif; fill: #172033; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #64748b; }
+      .weight { font: 600 15px Arial, Helvetica, sans-serif; fill: #172033; }
+      .positive { fill: #e9f2ff; stroke: #5b86c5; stroke-width: 1.5; }
+      .negative { fill: #fff0ed; stroke: #c66d5a; stroke-width: 1.5; }
+      .neuron { fill: #f2ecff; stroke: #8662ba; stroke-width: 2; }
+      .output { fill: #eaf8ef; stroke: #5b9b70; stroke-width: 1.5; }
+      .connector { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="700" fill="#ffffff"/>
+  <text x="40" y="48" class="heading">A perceptron predicting “verb”</text>
+
+  <text x="155" y="92" text-anchor="middle" class="column">Inputs: active features</text>
+  <text x="430" y="92" text-anchor="middle" class="column">Learned weights</text>
+  <text x="665" y="92" text-anchor="middle" class="column">Combine</text>
+  <text x="895" y="92" text-anchor="middle" class="column">Output</text>
+
+  <rect x="40" y="120" width="270" height="72" rx="10" class="positive"/>
+  <text x="58" y="150" class="label">previous tag: pronoun</text>
+  <text x="58" y="175" class="small">feature is present</text>
+
+  <rect x="40" y="218" width="270" height="72" rx="10" class="positive"/>
+  <text x="58" y="248" class="label">word ending: “-ed”</text>
+  <text x="58" y="273" class="small">feature is present</text>
+
+  <rect x="40" y="316" width="270" height="72" rx="10" class="positive"/>
+  <text x="58" y="346" class="label">next word ends in “-ly”</text>
+  <text x="58" y="371" class="small">feature is present</text>
+
+  <rect x="40" y="414" width="270" height="72" rx="10" class="negative"/>
+  <text x="58" y="444" class="label">previous word: “the”</text>
+  <text x="58" y="469" class="small">suggests that a noun may follow</text>
+
+  <rect x="40" y="512" width="270" height="72" rx="10" class="negative"/>
+  <text x="58" y="542" class="label">previous tag: determiner</text>
+  <text x="58" y="567" class="small">often precedes a noun or adjective</text>
+
+  <path d="M310 156 L570 291" class="connector"/>
+  <path d="M310 254 L570 319" class="connector"/>
+  <path d="M310 352 L570 347" class="connector"/>
+  <path d="M310 450 L570 375" class="connector"/>
+  <path d="M310 548 L570 403" class="connector"/>
+
+  <text x="405" y="191" class="weight">weight: +1.8</text>
+  <text x="418" y="254" class="weight">weight: +2.6</text>
+  <text x="420" y="341" class="weight">weight: +1.2</text>
+  <text x="414" y="447" class="weight">weight: −1.4</text>
+  <text x="405" y="526" class="weight">weight: −0.6</text>
+
+  <circle cx="665" cy="347" r="100" class="neuron"/>
+  <text x="665" y="325" text-anchor="middle" class="column">perceptron</text>
+  <text x="665" y="353" text-anchor="middle" class="label">weighs and adds</text>
+  <text x="665" y="380" text-anchor="middle" class="small">the active inputs</text>
+
+  <path d="M765 347 L815 347" class="connector"/>
+  <rect x="830" y="285" width="140" height="124" rx="12" class="output"/>
+  <text x="900" y="321" text-anchor="middle" class="small">VERB score</text>
+  <text x="900" y="357" text-anchor="middle" class="column">strong</text>
+  <text x="900" y="387" text-anchor="middle" class="small">predict VERB</text>
+
+  <line x1="40" y1="630" x2="960" y2="630" stroke="#d7dee8" stroke-width="1"/>
+  <circle cx="62" cy="662" r="8" fill="#e9f2ff" stroke="#5b86c5"/>
+  <text x="80" y="667" class="small">positive weights support “verb”</text>
+  <circle cx="365" cy="662" r="8" fill="#fff0ed" stroke="#c66d5a"/>
+  <text x="383" y="667" class="small">negative weights count against it</text>
+</svg>

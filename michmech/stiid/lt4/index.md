@@ -2,15 +2,16 @@ Language modelling
 Predict the probability of something in human language, given some context 
 Framed as "prediction" rather than "decision" or "recognition"
 
+01
 Predicting the next word
 N-grams
 Markov chains
 
+02
 How to build a POS tagger
 Features -> POS tags, feature engineering
 Rule-based: handcoding the rules
 Statistical: machine-learning the rules
-
 Perceptron: POS tagging, https://explosion.ai/blog/part-of-speech-pos-tagger-in-python
 Machine-learning the weights
 Accuracy
@@ -22,15 +23,22 @@ Training data: 80/10/10
 A perceptron is a neuron
 One perceptron for each POS
 
-Neural network: counting vertical lines
+02a
+Aside: What other types of neurons are there besides perceptrons?
+
+03
 Neural network: detecting sunglasses
 Machine-learning the weights
 Accuracy
 Input layer - hidden layer(s) - output layer
 Architectures of neural network and their learning algorithms: how many neurons, layers
 Deep learning: many hidden layer
-All the way to transformers: LLM  
+All the way to transformers: LLM
 
+03a
+Aside: what kinds of neural networks exist?
+
+08
 Word embeddings
 Encoding semantic features as vectors
 What that can be used for: finding similar words: distance, cosine distance
@@ -45,6 +53,7 @@ King - Man + Woman = Queen
 > or to predict the occurrence of neighbouring words from the word
 > and the weights of the neural network then become the vector.
 
+09
 Sentence embeddings, document embeddings
 For semantic search
 One way: average word vectors
