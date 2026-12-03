@@ -28,9 +28,38 @@ Multilingual software
 11. (UI3) Managing multilingual websites: pitfalls to avoid on the multilingual web
 
 ---
+Revision
+## NLP tasks
+
+<div class="column">
+
+- Low-level tasks
+  - Language indentification
+  - Tokenisation
+  - Lemmatisation
+  - Part-of-speech tagging
+  - Parsing
+  - Co-reference resolution
+  - Word-sense disambiguation
+
+</div>
+<div class="column">
+
+- High-level tasks
+  - Named entity recognition
+  - Sentiment analysis
+  - Topic modelling
+  - Intent recognition
+  - Hate speech detection
+  - Spam detection
+  - Bias detection
+
+</div>
+
+---
 ## Language modelling
 - N-grams
-- Perceptrons
+- Neurons
 - Neural networks
 - Word embeddings
 
@@ -38,14 +67,14 @@ Multilingual software
 ## Language modelling
 - Predict the most likely something, given some context. Examples:
   
-  |The context|What's being predicted|
-  |:-----|:-----|
-  |A few words at the end of an unfinished text|The next word|
-  |The current word plus a few neighbouring words|The word's part-of-speech tag|
-  |A product review|Its sentiment: positive/negative|
-  |A prompt|A response to the prompt|
+  |The context| |What's being predicted|
+  |:-----|:-|:-----|
+  |A few words at the end of an unfinished text|→|The next word|
+  |The current word plus a few neighbouring words|→|The word's part-of-speech tag|
+  |A product review|→|Its sentiment: positive/negative|
+  |A prompt|→|A response to the prompt|
 
-- Framed as *prediction* rather than *decision* or *recognition*.
+- Framed as *prediction* (of what a human would conclude) rather than *decision* or *recognition*.
 
 ---
 Case study 1
@@ -146,7 +175,7 @@ You have:
 - **Feature engineering**
     - Deciding which features *may* be important
 - **Machine learning**
-    - Letting the machine figure out which feature actually are important
+    - Letting the machine figure out which features actually are important
 
 ---
 ## Machine learning
@@ -170,7 +199,7 @@ You have:
     - Human-interpretable rules
     - Nearly 100% accuracy in narrow domains
 - Disadvantages:
-    - Low accuracy in unrestricted domains
+    - Low accuracy on real-world content
 
 </div>
 <div class="column">
@@ -181,7 +210,7 @@ You have:
     - Human-uninterpretable weights
     - Never quite 100% accurate
 - Advantages:
-    - Scales well to unrestricted domains
+    - Scales well to real-world content
 
 </div>
 
@@ -208,7 +237,7 @@ Case study 3
 ![](sunglasses.png) <!--{.element style="width: 50%"}-->
 
 ---
-# Image pixels as input to a neural network
+## Image pixels as input to a neural network
 ```text
 Pixelated image                 Pixels placed in a row
 
@@ -241,7 +270,7 @@ Repeat until performance stops improving:
     .  
     .  
     .  
-- Transformers (LLMs)
+- Transformers (= LLMs)
 
 ---
 ## Deep learning
@@ -290,23 +319,96 @@ Case study 4
 ![](medieval.png) <!--{.element style="width: 75%"}-->
 
 ---
-08
-Word embeddings
-Encoding semantic features as vectors
-What that can be used for: finding similar words: distance, cosine distance
-Vector space, with vectors "embedded" in it.
-Dimensions
-Machine-learning the vectors by predicting coocurrence, the weights then become the vector: word2vec
-Finding similar words
-King - Man + Woman = Queen
+## Vectors, vector spaces, embeddings
+- You have an *n*-dimensional space.
+- Every word is *embedded* as a point in this space
+    - Alternatively, as a *vector* going from the origin to that point
+- Word similarity is measured by *distance* between the points/vectors
+    - Simple straight-line distance
+    - Cosine of the angle between the vectors
+        - 0 = distant
+        - 1 = similar
 
-> In word2vec, a neural network learns the vector of a word by training itself
-> to predict the occurrence of the word from neighbouring words
-> or to predict the occurrence of neighbouring words from the word
-> and the weights of the neural network then become the vector.
+---
+## The distributional hypothesis
+Words that occur in similar contexts tend to have similar meanings
+> - “drink a cup of **tea**”
+> - “drink a cup of **coffee**”
+> - “hot **tea** with milk”
+> - “hot **coffee** with milk”
 
-09
-Sentence embeddings, document embeddings
-For semantic search
-One way: average word vectors
-Another way: "analyse" the sentence somehow eg. using the "attention" trick of transformers/LLMs
+---
+## word2vec
+1. Train a neural network to predict the occurence of a word, given some context
+2. The weights of the neural network become the word's vector.
+    - Vectors typically have hundreds of dimensions.
+    - The dimensions do not have human-interpretable meanings.
+
+---
+## Vector arithmetic
+- king − man + woman → queen
+- Paris − France + Italy → Rome
+
+---
+## Sentence embeddings
+Finding similar sentences
+- Similar:
+    > The train was delayed.  
+    > The train arrived late.
+- Distant:
+    > The train arrived early.
+
+---
+## Document embeddings
+Finding similar (parts of) documents
+
+![](document-embeddings.png) <!--{.element style="width: 75%"}-->
+
+---
+## Multilingual embeddings
+- Words/sentences/documents from many languages are mapped into a single shared vector space.
+- Semantically similar words/sentences/documents sit close together regardless of language.
+
+---
+## Language modelling
+- N-grams
+- Neurons
+- Neural networks
+- Word embeddings
+
+---
+## Recommended reading
+
+‘Künstliche Intelligenz verstehen: Eine spielerische Einführung’  
+https://www.rheinwerk-verlag.de/kuenstliche-intelligenz-verstehen-eine-spielerische-einfuehrung/
+- Chapter 2 'Texte bauen mit Markow'
+- Chapter 10 'Neuronale Netze'
+- Subchapter 14.3 'Worteinbettungen'
+
+![book cover](kiv.png)
+
+---
+## Recommended reading
+
+‘Machine translation for everyone’   
+https://langsci-press.org/catalog/book/342
+- Chapter 7 'How neural machine translation works'
+
+![book cover](dorothy.png)
+
+---
+## Recommended reading
+
+- Michael Nielsen (2015) 'Neural Networks and Deep Learning'  
+  https://nielsensdeeplearningbook.org/book/  
+  especially chapter 1 for an introduction to neural networks
+
+- 'The Artificial Intelligence Wiki'  
+  https://wiki.pathmind.com/
+
+- Lena Voita's NLP Course  
+  https://lena-voita.github.io/nlp_course  
+  sections on 'Word Embeddings' and 'Language Modeling' (n-grams, neural networks)
+
+---
+## That’s it, see you next week!
