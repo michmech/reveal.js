@@ -141,3 +141,15 @@ div.small {
   font-size: 0.8em;
   margin-top: 2em;
 }
+
+table {
+  font: inherit;
+  margin: 1em 0;
+}
+table td {
+  padding-top: 0.5em;
+  padding-right: 1.5em;
+}
+table td:last-child {
+  padding-right: 0;
+}

@@ -1,58 +1,295 @@
-Language modelling
-Predict the probability of something in human language, given some context 
-Framed as "prediction" rather than "decision" or "recognition"
+340088-1 VO Sprachtechnologien, Informations- und Interfacedesign  
+Language technology lecture 4
+# Introduction to language modelling: n‑grams, neural networks, embeddings
 
-01
-Predicting the next word
-N-grams
-Markov chains
+---
+## We are here
+0. Introductory lecture <!--{.element class="grey"}-->
 
-02
-How to build a POS tagger
-Features -> POS tags, feature engineering
-Rule-based: handcoding the rules
-Statistical: machine-learning the rules
-Perceptron: POS tagging, https://explosion.ai/blog/part-of-speech-pos-tagger-in-python
-Machine-learning the weights
-Accuracy
+Foundational technologies
 
-Machine learning
-Supervised learning: input --> desired output
-Training data: 80/10/10
+1. (LT1) How computers represent characters: ASCII, Unicode and everything in between <!--{.element class="grey"}-->
+2. (LT2) Working with text: going above the level of character encoding <!--{.element class="grey"}-->
+    <div>(LT2A) From spellcheckers to AI writing assistants</div>
+3. (IM1) Formats for structuring text: from plain text to XML <!--{.element class="grey"}-->
+4. (IM2) Managing data: XML, JSON, YAML, databases and knowledge graphs <!--{.element class="grey"}-->
 
-A perceptron is a neuron
-One perceptron for each POS
+A dive into NLP and AI
 
-02a
-Aside: What other types of neurons are there besides perceptrons?
+5. (LT3) Introduction to Natural Language Processing (NLP): tagging, parsing and more <!--{.element class="grey"}-->
+6. <span class="hilite">**(LT4) Introduction to language modelling: n-grams, neural networks, embeddings**</span>
+7. (LT5) Large Language Models (LLMs): understanding how they do what they do
 
-03
-Neural network: detecting sunglasses
-Machine-learning the weights
-Accuracy
-Input layer - hidden layer(s) - output layer
+Multilingual software
 
-03a
-Architectures of neural networks: how many neurons, layers
-Deep learning = many hidden layers
-Aside: what kinds of neural networks exist?
-All the way to transformers: LLM
+8. (UI1) Understanding user interfaces: what designing a good user experience is about
+9. (UI2) Software localisation and globalisation: the challenge of translating on-screen text
+10. (IM3) Understanding Internet technology: how the Internet works under the hood
+11. (UI3) Managing multilingual websites: pitfalls to avoid on the multilingual web
 
-> How many hidden layers does a deep-learning neural network usually have?
-> There is no fixed number. A neural network is generally called deep if it has more than one hidden layer.
-> - Small networks: 2–5 hidden layers  
-> - Many practical models: 5–50 hidden layers  
-> - Large image or language models: dozens or hundreds of layers
-> Also, “layer” can be counted differently across architectures.
+---
+## Language modelling
+- N-grams
+- Perceptrons
+- Neural networks
+- Word embeddings
 
-> How many neurons do LLMs usually have?
-> Typically hundreds of thousands to several million neuron-like units,
-> connected by billions or hundreds of billions of parameters.
+---
+## Language modelling
+- Predict the most likely something, given some context. Examples:
+  
+  |The context|What's being predicted|
+  |:-----|:-----|
+  |A few words at the end of an unfinished text|The next word|
+  |The current word plus a few neighbouring words|The word's part-of-speech tag|
+  |A product review|Its sentiment: positive/negative|
+  |A prompt|A response to the prompt|
 
-> How many neurons does the human brain have?
-> Roughly 86 billion biological neurons.
-> With over 100 trillion synaptic connections.
+- Framed as *prediction* rather than *decision* or *recognition*.
 
+---
+Case study 1
+## Building a next-word predictor
+> I would like to drink...
+
+---
+## N-grams
+> The cat sat on the mat.
+
+- Unigrams:  
+  `["the", "cat", "sat", "on", "the", "mat"]`
+- Bigrams:  
+  `["the cat", "cat sat", "sat on", "on the", "the mat"]`
+- Trigrams:  
+  `["the cat sat", "cat sat on", "sat on the", "on the mat"]`
+
+---
+## Counting n-grams
+
+| Bigram | Number of occurrences |
+|:---|---:|
+| *drink coffee* | 850 |
+| *drink tea* | 620 |
+| *drink water* | 310 |
+| *drink slowly* | 25 |
+
+---
+## Predicting the next word
+> I would like to drink...
+
+| Bigram | Number of occurrences |
+|:---|---:|
+| *drink coffee* | 850 |
+| *drink tea* | 620 |
+| *drink water* | 310 |
+| *drink slowly* | 25 |
+
+---
+## N-gram language models
+- Predict the next word from superficial patterns of co-occurrence.
+- Know which words tend to occur together, do not know why.
+- Do not carry out a deep analysis of what motivates the co-occurrence: syntax, meaning, intention...
+- Often produce locally plausible sequences.
+- May lose track of the larger meaning.
+
+---
+Case study 2
+## Building a part-of-speech tagger
+> **The** _determiner_ **small** _adjective_ **dog** _noun_ **barks** _verb_ **loudly** _adverb_
+
+---
+## Rule-based approach: writing the rules by hand
+
+| Clue | Possible rule |
+|:---|:---|
+| The word is **the**, **a** or **an** | It's a determiner |
+| The word ends in **-ly** | It's an adverb |
+| The word ends in **-ed** | It's a verb |
+| The previous word is a determiner | It's a noun or an adjective |
+| The word is **can** and the previous tag is a pronoun | It's a verb |
+| The word is **can** and the previous tag is a determiner | It's a noun |
+
+> I **can** swim. → verb  
+> The **can** fell. → noun
+<!--{.element class="fragment"}-->
+
+---
+## Statistical approach: learning from tagged examples
+You have:
+- A corpus of manually POS-tagged sentences.
+- A list of features that may or may not be useful as clues, such as:
+    - the current word
+    - its first letter
+    - its final three letters
+    - the previous and following words
+    - the endings of nearby words
+    - the two preceding predicted POS tags
+    - combinations such as the preceding tag and the current word
+
+---
+## Learning to predict that a word is a verb
+
+<div class="r-stack">
+    <div style="background-color: #ffffff">
+        <img src="perceptron-pos-tagger-00.svg" style="width: 75%"/>
+    </div>
+    <div class="fragment" style="background-color: #ffffff">
+        <img src="perceptron-pos-tagger-01.svg" style="width: 75%"/>
+    </div>
+    <div class="fragment" style="background-color: #ffffff">
+        <img src="perceptron-pos-tagger-02.svg" style="width: 75%"/>
+    </div>
+</div>
+
+---
+## What have we learned?
+- **Feature engineering**
+    - Deciding which features *may* be important
+- **Machine learning**
+    - Letting the machine figure out which feature actually are important
+
+---
+## Machine learning
+- Typically: from manually labelled training data ("gold standard"). 
+- Happens in cycles ("epochs") until the accuracy stops improving.
+- Accuracy will almost never be 100%.
+- The result is a set of **weights**.
+
+---
+## Training data
+- 80% for training
+- 10% for validation
+- 10% for testing
+
+---
+<div class="column">
+
+## Rule-based language models
+- Writing the rules by hand
+- Advantages:
+    - Human-interpretable rules
+    - Nearly 100% accuracy in narrow domains
+- Disadvantages:
+    - Low accuracy in unrestricted domains
+
+</div>
+<div class="column">
+
+## Statistical language models
+- Letting the machine figure it out
+- Disadvantages:
+    - Human-uninterpretable weights
+    - Never quite 100% accurate
+- Advantages:
+    - Scales well to unrestricted domains
+
+</div>
+
+---
+## A neuron
+![](perceptron-pos-tagger-02.svg) <!--{.element style="width: 75%"}-->
+
+---
+## A neuron
+![](neuron.jpg) <!--{.element style="width: 75%"}-->
+
+---
+## A neuron
+![](perceptron.svg)
+
+---
+## A neural network
+![](neural-network.png) <!--{.element style="width: 55%"}-->
+
+---
+Case study 3
+## Classifying images
+
+![](sunglasses.png) <!--{.element style="width: 50%"}-->
+
+---
+# Image pixels as input to a neural network
+```text
+Pixelated image                 Pixels placed in a row
+
+0.1  0.2  0.1  0.0
+0.2  0.9  0.9  0.2       →     0.1, 0.2, 0.1, 0.0, 0.2, 0.9, 0.9, 0.2, 0.3, 1.0, 1.0, 0.3 ...
+0.3  1.0  1.0  0.3             
+0.1  0.4  0.4  0.1
+```
+
+---
+## Image classification neural network
+![](sunglasses.svg) <!--{.element style="width: 75%"}-->
+
+---
+## Training the network
+You have:
+- A dataset of manually labelled images
+- A neural network with with randomly intialised weights
+
+Repeat until performance stops improving:
+1. Make a prediction
+2. Was the prediction correct?
+    - Yes: Great.
+    - No: Adjust the weights.
+
+---
+## Architectures of neural networks
+- Feedforward neural networks (= our image classifier)  
+    .  
+    .  
+    .  
+    .  
+- Transformers (LLMs)
+
+---
+## Deep learning
+A neural network is generally called deep if it has more than one hidden layer.
+- Small networks: 2–5 hidden layers  
+- Many practical models: 5–50 hidden layers  
+- Large image or language models: dozens or hundreds of layers
+Also, “layer” can be counted differently across architectures.
+
+---
+## How many neurons?
+
+<div class="column">
+
+Large Language Models
+- Hundreds of thousands to several million neurons
+- Billions or hundreds of billions of connections
+
+</div>
+<div class="column">
+
+Human brain
+- 86 billion neurons
+- 100 trillion connections
+
+</div>
+
+---
+Case study 4
+## Finding similar words
+
+---
+## From semantic features to vectors
+
+| Word | How powerful? | Male/female? |
+| :- | :- | :- |
+| king | 4 | 2 |
+| queen | 4 | 0 |
+| man | 2 | 2 |
+| woman | 2 | 0 |
+| emperor | 5 | 2 |
+| dog | 1 | 1 |
+
+---
+## From semantic features to vectors
+![](medieval.png) <!--{.element style="width: 75%"}-->
+
+---
 08
 Word embeddings
 Encoding semantic features as vectors

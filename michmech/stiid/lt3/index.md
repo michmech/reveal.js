@@ -385,7 +385,7 @@ aka *RDF graph*
   - Part-of-speech tagging
   - Parsing
   - Co-reference resolution
-  - Word-sentence disambiguation
+  - Word-sense disambiguation
 
 </div>
 <div class="column">
@@ -831,7 +831,7 @@ Two kinds
   - Part-of-speech tagging
   - Parsing
   - Co-reference resolution
-  - Word-sentence disambiguation
+  - Word-sense disambiguation
 
 </div>
 <div class="column">
@@ -899,7 +899,7 @@ Two kinds
   - Part-of-speech tagging
   - Parsing
   - Co-reference resolution
-  - Word-sentence disambiguation
+  - Word-sense disambiguation
 
 </div>
 <div class="column">
