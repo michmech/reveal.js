@@ -31,12 +31,27 @@ Neural network: detecting sunglasses
 Machine-learning the weights
 Accuracy
 Input layer - hidden layer(s) - output layer
-Architectures of neural network and their learning algorithms: how many neurons, layers
-Deep learning: many hidden layer
-All the way to transformers: LLM
 
 03a
+Architectures of neural networks: how many neurons, layers
+Deep learning = many hidden layers
 Aside: what kinds of neural networks exist?
+All the way to transformers: LLM
+
+> How many hidden layers does a deep-learning neural network usually have?
+> There is no fixed number. A neural network is generally called deep if it has more than one hidden layer.
+> - Small networks: 2–5 hidden layers  
+> - Many practical models: 5–50 hidden layers  
+> - Large image or language models: dozens or hundreds of layers
+> Also, “layer” can be counted differently across architectures.
+
+> How many neurons do LLMs usually have?
+> Typically hundreds of thousands to several million neuron-like units,
+> connected by billions or hundreds of billions of parameters.
+
+> How many neurons does the human brain have?
+> Roughly 86 billion biological neurons.
+> With over 100 trillion synaptic connections.
 
 08
 Word embeddings
