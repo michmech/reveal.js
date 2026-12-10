@@ -97,6 +97,8 @@ Running an LLM locally
 	- [Ollama](https://ollama.com/)
 - Where are models usually downloaded from:
 	- [Hugging Face](https://huggingface.co/)
+- The models you download are usually made smaller by *quantisation*.
+	- The precision of the weights is decreased.
 
 ---
 ## Text output from an LLM
@@ -234,57 +236,218 @@ All of this is tokenised and has to fit in the context window.
 - Prompt injection
 - Hallucinations
 
-
-
 ---
 ## Prompting
-> Common prompting techniques for LLMs
-prompting
-prompt engineering
-prompting techniques
-aaking good questions
-which language to prompt in?
+- A **prompt**
+	- The instruction or question you give to a LLM.
+- **Prompt engineering**
+	- Designing your prompt so that the model is more likely to produce a useful answer.
 
-## Stochasticity
-Deterministic versus stochastic
-Temperatur: wie kreativ bei der auswahl des nachsten tokens
-1 = neutral
-<1 = deterministischer
-1+ = mehr randomisiert/kreativ
+---
+## 1. Give a clear and specific instruction
 
+Vague prompts leave many decisions to the model.
+
+**Vague prompt:**
+
+> Write something about renewable energy.
+
+**More specific prompt:**
+
+> Write a two-paragraph introduction to renewable energy for secondary-school students. Explain solar and wind power in simple language.
+
+The second prompt identifies the topic, audience, length and level of detail.
+
+---
+## 2. Provide relevant context
+
+An LLM cannot automatically know the background to your request. Supplying the necessary context helps it interpret the task correctly.
+
+> I am organising a one-day conference for university lecturers. Write a friendly email reminding the speakers to submit their slides. The deadline is Friday.
+
+If you want the model to work with a particular text or set of facts, include that material in the prompt or attach it as a document.
+
+---
+## 3. Specify the desired format
+
+You can describe how the answer should be organised.
+
+> Summarise this report in five bullet points. Then list three recommended actions in a table with the columns “Action”, “Cost” and “Expected benefit”.
+
+Possible formats include paragraphs, lists, tables, dialogues, lesson plans, email messages and step-by-step instructions.
+
+---
+## 4. Assign a role or perspective
+
+Giving the model a role can help establish an appropriate vocabulary, focus and tone.
+
+> Act as a museum guide. Explain this painting to visitors who know very little about art history.
+
+A role does not give the model genuine professional qualifications. Asking it to “act as a doctor”, for example, does not make its medical advice reliable.
+
+---
+## 5. Give examples
+
+If the required style or format is difficult to describe, demonstrate it. This is sometimes called **few-shot prompting**.
+
+> Rewrite the sentences in plain English.
+> 
+> Example: “We anticipate precipitation” → “We expect rain.”  
+> Example: “Please indicate your preferred option” → “Tell us which option you prefer.”
+> 
+> Now rewrite: “The meeting will commence at approximately noon.”
+
+Examples are particularly useful for classification, translation, editing and consistently formatted output.
+
+---
+## 6. Refine the result through conversation
+
+The first answer does not have to be final. You can give feedback such as:
+
+- make it shorter;
+- use a less formal tone;
+- explain the second point more clearly;
+- replace the technical terms with everyday language;
+- keep the structure, but add an example.
+
+This iterative approach is often more effective than trying to create one enormous, perfect prompt.
+
+---
+## Which language should you prompt in?
+Rule of thumb:
+- English for factual stuff.
+- In-language for language work. 
+
+---
 ## Measuring LLM performance
-Language-specific benchmarks
-eg. Gaelic: https://eist.ed.ac.uk/en/large-language-models
+![](scoreboard.png) <!--{.element style="width: 75%"}-->
+From https://eist.ed.ac.uk/en/large-language-models
 
+---
+## Stochasticity
+- **Deterministic**
+	- Same input → same output
+- **Random**
+	- Same input → randomly different output
+- **Stochastic**
+	- Same input → random but similar output
+
+---
+## Temperature
+- A setting of some LLMs
+- How creative (= random) the selection of the next token should be
+	- 1 = neutral
+	- <1 = more deteministic
+	- 1+ = more random/creative
+
+---
 ## Reasoning
-> What Is Reasoning in an LLM?
-Like internal monologue
-Token burn
 
-## Agents
-> What is an AI agent?
+<div class="column">
 
+> **What is the capital of Ireland?**  
+> Dublin.
+
+</div>
+<div class="column">
+
+> **A meeting starts at three o’clock and lasts ninety minutes. When does it finish?**  
+> The meeting starts at three. Ninety minutes is one hour and thirty minutes. One hour after three is four, and another thirty minutes makes half past four.
+
+</div>
+
+- The LLM generate intermediate text to "prompt itself"
+- Like a person's internal monologue
+- Warning: this burns tokens!
+
+---
 ## Tool calling
-> How tool-calling works in an LLM
+1. **The user makes a request.**  
+    For example: “What meetings do I have tomorrow?”
+2. **The model selects a suitable tool.**  
+    It recognises that it needs access to a calendar rather than relying on its general knowledge.
+3. **The model prepares a tool request.**  
+    It identifies the necessary information, such as the date and the user’s calendar.
+4. **The external tool performs the task.**  
+    A calendar service retrieves the relevant events and returns the results.
+5. **The model interprets the results.**  
+    It turns the calendar data into a clear, natural-language answer for the user.
 
+---
+## Tool calling
+Purpose of tool calling:
+- Retrieve data or information the model doesn't have (eg. search a database)
+- Perform actions (eg. send an e-mail).
+
+### Model Context Protocol (MCP)
+- A standardised way (an "API", "Application Programming Interface") of making *tools* available to an LLM.
+- You build an LLM-friendly tool by making it available through an *LLM server*.
+
+---
+## Agents
+
+<div class="column">
+
+- Chatbot:
+	- Responds to a prompt.
+	- Each prompt-response interaction is short.
+	- Has no long-term memory.
+
+</div>
+<div class="column">
+
+- Agent:
+	- Plans its own steps to achieve a goal
+		- The steps may involve tool calling (searching the web, reading and editing files, consulting a database, using a calculator, sending messages, adding events to a calendar...)
+		- The steps may involve interaction with a human (eg. to ask for permissions).
+	- Typically runs for a long time and/or in a loop.
+	- Can have some form of memory to keep track of earlier actions, information retieved, and progress.
+
+</div>
+
+---
 ## Customizing a model
-Training your own model: no.
-Quantisation
-Fine-tuning
-	Einfach weiter trainieren
-	catastrophic forgetting
-RAG, TAG...
-Few-shot learning
+- Training your own model
+	- Not for you unless you have a data centre in your garage.
+- Fine-tuning
+	- Simply continue training
+	- Can lead to *catastrophic forgetting*.
+- Retrieval-Augmented Generation (RAG)
+- Knowledge graphs
+- Few-shot learning
 
-## RAG
-> Retrieval-Augmented Generation (RAG)
-dem modell zusatzliche info geben, im kontext
+---
+## Retrieval-Augmented Generation (RAG)
+- Adding into the context some externally retrieved info the model needs.
 
+Example
+1. A university creates a RAG system containing its regulations, course descriptions and student handbooks.
+2. A student asks a chatbot: “How many credits do I need to graduate?”.
+3.
+	- **Either:** the system finds\* the relevant passages in those documents and adds them into the LLM's prompt.
+	- **Or:** the LLM decides to call a *tool* to find the relevant passages, and adds them into its own context.
+4. The LLMs formulates an answer.
+
+\* How? Usually through *document embeddings*.
+
+---
 ## Knowledge graphs
-> Using knowledge graphs with LLM prompts
+![](marie-curie.png) <!--{.element style="width: 75%"}-->
 
+---
 ## Few-shot learning
-> Few-shot learning in an LLM
+> **Comment:** The staff were extremely helpful.  
+> **Classification:** Positive
+> 
+> **Comment:** The parcel arrived three days late.  
+> **Classification:** Negative
+> 
+> **Comment:** The shop closes at six o’clock.  
+> **Classification:** Neutral
 
+> **Comment:** The product works much better than I expected.  
+> **Classification:**
+
+---
 ## LLMs: a problematic technology?
 > Issues surrounding large language models
