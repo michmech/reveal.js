@@ -158,10 +158,11 @@ The bigger the parameters, the more hardware resources you need.
 
 ---
 ## Context size
-100,000s of tokens – millions of tokens  
-How many pages of text is that?
-- 1 token = 1 – 0.75 words
-- deutsche Normseite = 1.500 words
+- 100,000s of tokens – millions of tokens
+- How many pages of text is that?
+	- 1 token = 1 – 0.75 words
+	- 1 deutsche Normseite = 1.500 words
+- Very long context → potential *position bias*.
 
 ---
 ## Achtung Terminologie!
@@ -187,35 +188,55 @@ How many pages of text is that?
 
 ---
 ## How is a transformer built?
-wie ein Transformer aufgebaut ist
-text → tokens → vectors
-	→ transformer NN (schwarze magie)
-    	→ vectors → nächstes tokens → text vortsetzung
-https://cohere.com/llmu/what-are-transformer-models
-so it's basically a next-word predictor
+1. input ext
+2. tokens
+3. vectors
+4. **transformer**
+5. vector
+6. next token
 
+---
 ## Tokenisation
-die vorstufe zu vektoren sind tokens
-https://platform.openai.com/tokenizer
-jedes modell hat seinen eigenen tokenizer
-1 wort == 1+ tokens
-der trend geht hin zu grösseren tokens
-if hosted, then you pay per token (bruchteile vom cent)
+- One word = one or more tokens
+- Each model tokenizes differently
+	Example: https://platform.openai.com/tokenizer
 
-# LLs have no memory
-modelle sind zustandslos, haben kein gedächtnis 
-drei gedächtnisebenen:
-- kurzzeit: kontext
-- mittelfristig: caches, zusammenfasungen
-- langfristig: datenbanken, vektorendatenbanken
+In a hosted LLM, you pay per token (fractions of a cent)
+- Input tokens
+	- Example: $1 per million tokens
+- Output tokens (incl. reasoning tokens)
+	- Example: $5 per million tokens
 
-## Context
-kontext:
-- system prompt
-- verlauf des chats
-- dokumente
-- tool-ergenbisse
+---
+# LLMs "memory"
+- LLMs are *stateless*
+	- Does not remember anything from each prompt-response interaction
+- How to simulate *statefulness*:
+	- Include the entire chat history in the context
+		- Chatbots always do this.
+	- Include a summary of previous chats in the context
+		- Some chatbots probably do this.
+	- Store revelant facts from previous chats in an external database
+		- Give the LLM a tool through which it can query the database if it decides it needs to.
 
+---
+## Things context can contain
+- System prompt
+- User prompt
+- Chat history
+- Documents, images, files...
+- Tool results
+
+All of this is tokenised and has to fit in the context window. 
+
+---
+## LLM misbehaviour
+- Prompt injection
+- Hallucinations
+
+
+
+---
 ## Prompting
 > Common prompting techniques for LLMs
 prompting
@@ -231,7 +252,7 @@ Temperatur: wie kreativ bei der auswahl des nachsten tokens
 <1 = deterministischer
 1+ = mehr randomisiert/kreativ
 
-## Measuring performance
+## Measuring LLM performance
 Language-specific benchmarks
 eg. Gaelic: https://eist.ed.ac.uk/en/large-language-models
 
