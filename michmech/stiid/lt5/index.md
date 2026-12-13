@@ -16,7 +16,7 @@ Foundational technologies
 
 A dive into NLP and AI
 
-5. (LT3) Introduction to Natural Language Processing (NLP): tagging, parsing and more 
+5. (LT3) Introduction to Natural Language Processing (NLP): tagging, parsing and more <!--{.element class="grey"}-->
 6. (LT4) Introduction to language modelling: n-grams, neural networks, embeddings <!--{.element class="grey"}-->
 7. <span class="hilite">**(LT5) Large Language Models (LLMs)**</span>
 
@@ -28,8 +28,20 @@ Multilingual software
 11. (UI3) Managing multilingual websites: pitfalls to avoid on the multilingual web
 
 ---
+## Agenda for today
+- What is "AI"?
+- What is an LLM?
+- Accessing and using LLMs 
+- Describing LLMs
+- What happens inside an LLM?
+- Prompt engineering
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
+
+---
 ## What is AI, anyway?
-- Making machines perform tasks that normally require human intelligence.
+Making machines perform tasks that normally require human intelligence.
 
 |Usually easier for computers|Usually easier for humans|
 |:---|:---|
@@ -54,23 +66,47 @@ Things that used to be considered AI
 > – someone on Mastodon
 
 ---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM?
+- Accessing and using LLMs 
+- Describing LLMs
+- What happens inside an LLM?
+- Prompt engineering
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
+
+---
 ## What is a Large Language Model?
-- It's a neural network
-	- A subtype called *transformer*
+- It's a neural network.
+  - A subtype called *transformer*.
   - Its distinguishing property is *attention*.
-	- Processes a sequence of token and predicts the next token
+  - Processes a sequence of token and predicts the next token.
 
 ---
 ## The attention mechanism
 - The tokens (= "words") processed by an LLM are represented by *contextual embedings*.
 
-> _She deposited money in the bank._  
-> _They sat on the bank of the river._
+> _She deposited money in the **bank**._  
+> _They sat on the **bank** of the river._
 
 How contextual embeddings are made:
 1. You start with a normal (context-free) embedding of 'bank'.
 2. You decide which other words to pay attention to.
 3. You add some of their embeddings to the embedding of 'bank' 
+
+---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs 
+- Describing LLMs
+- What happens inside an LLM?
+- Prompt engineering
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
 
 ---
 ## Ways to use an LLM
@@ -93,19 +129,19 @@ Running an LLM locally
 ---
 ## Running an LLM locally
 - Software to run an LLM locally:
-	- [LM Studio](https://lmstudio.ai/)
-	- [Ollama](https://ollama.com/)
+  - [LM Studio](https://lmstudio.ai/)
+  - [Ollama](https://ollama.com/)
 - Where are models usually downloaded from:
-	- [Hugging Face](https://huggingface.co/)
+  - [Hugging Face](https://huggingface.co/)
 - The models you download are usually made smaller by *quantisation*.
-	- The precision of the weights is decreased.
+  - The precision of the weights is decreased.
 
 ---
 ## Text output from an LLM
 - Plain text
-	- Often Markdown
+  - Often Markdown
 - Structured output
-	- Often JSON, constrained by a JSON Schema
+  - Often JSON, constrained by a JSON Schema
 
 ---
 ## Text output from an LLM
@@ -114,60 +150,80 @@ Running an LLM locally
 
 > Leonardo da Vinci was born on 15 April 1452 in Vinci, Italy.
 > He was an painter, inventor and sculptor.
-> he died on 2 May 1519 in Amboise, France.
+> He died on 2 May 1519 in Amboise, France.
 
 </div>
 <div class="column">
 
 ```
 {
-	"name": "Leonardo da Vinci",,
-	"birth": {
-		"date": "1452-04-15",
-		"place": {
-			"name": "Vinci",
-			"countryCode": "ITA"
-		}
-	},
-	"death": {
-		"date": "1519-05-02",
-		"place": {
-			"name": "Amboise",
-			"countryCode": "FRA"
-		}
-	}
+  "name": "Leonardo da Vinci",
+  "professions": [
+    "painter",
+    "inventor",
+    "sculptor"
+  ],
+  "birth": {
+    "date": "1452-04-15",
+    "place": {
+      "name": "Vinci",
+      "countryCode": "ITA"
+    }
+  },
+  "death": {
+    "date": "1519-05-02",
+    "place": {
+      "name": "Amboise",
+      "countryCode": "FRA"
+    }
+  }
 }
 ```
 
 </div>
 
 ---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs
+- What happens inside an LLM?
+- Prompt engineering
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
+
+---
 ## Describing the size and shape of an LLM
 - Number of dimensions:
-	- The embedding dimensions that represent each input token
-	- Example: 4,096 dimensions
+  - The embedding dimensions that represent each input token
+  - Example: 4,096 dimensions
 - Number of layers:
-	- The layers or neurons in the neural network
-	- Example: 48 layers
+  - The layers or neurons in the neural network
+  - Example: 48 layers
 - Number of weights/parameters:
-	- The connections/edges between the neurons
-	- Example: 8 billion weights
+  - The connections/edges between the neurons
+  - Example: 8 billion weights
 - Context size
-	- How large the input can be
-	- 100,000s of tokens – millions of tokens 
+  - How large the input can be
+  - 100,000s of tokens – millions of tokens 
 
-The bigger the parameters, the more hardware resources you need.
+The bigger these numbers, the more hardware resources you need.
 
 ---
 ## Context size
 - 100,000s of tokens – millions of tokens
 - How many pages of text is that?
-	- 1 token = 1 – 0.75 words
-	- 1 deutsche Normseite = 1.500 words
-- Very long context → potential *position bias*.
+  - 1 token = 1 – 0.75 words
+  - 1 deutsche Normseite ~= 1.500 characters ~= 250 words
+  - therefore: 400 pages – thousands of pages
+- Very long context
+  - → high token burn
+  - → potential *position bias*.
 
 ---
-## Achtung Terminologie!
+## Achtung!
 
 |   | "Anglo" system | "Euro" system | 
 |--:|:--             |:-             |
@@ -179,18 +235,47 @@ The bigger the parameters, the more hardware resources you need.
 ---
 ## CPU, GPU...
 - CPU ("Central Processing Unit")
-	- Has (relatively) slow access to its RAM (memory)
-	- Memory size: 8GB+
-- GPU ("Graphics Processing Unit")
-	- Optimized for matrix operations (working with vectors)
-	- Has fast access to its memory (Video RAM)
-	- Macs have a unified memory (shared by CPU and GPU)
+  - Has (relatively) slow access to its RAM (memory)
+  - Memory size: 8GB+
+- GPU ("Graphics Processing Unit", "graphics card")
+  - Optimized for matrix operations (working with vectors)
+  - Has fast access to its memory (Video RAM)
+  - Macs have a unified memory (shared by CPU and GPU)
   - Thousands to tens of thousands of euros
 - NPU ("Neural Processing Unit")
 
 ---
+## Measuring LLM performance
+![](scoreboard.png) <!--{.element style="width: 75%"}-->
+
+From: https://eist.ed.ac.uk/en/large-language-models
+
+---
+## Stochasticity
+- **Deterministic**
+  - Same input → same output
+- **Random**
+  - Same input → randomly different output
+- **Stochastic**
+  - Same input → random but similar output
+
+LLMs are stochastic.
+
+---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs <!--{.element class="grey"}-->
+- What happens inside an LLM?
+- Prompt engineering
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
+
+---
 ## How is a transformer built?
-1. input ext
+1. input text
 2. tokens
 3. vectors
 4. **transformer**
@@ -201,25 +286,25 @@ The bigger the parameters, the more hardware resources you need.
 ## Tokenisation
 - One word = one or more tokens
 - Each model tokenizes differently
-	Example: https://platform.openai.com/tokenizer
+  - Example: https://platform.openai.com/tokenizer
 
 In a hosted LLM, you pay per token (fractions of a cent)
 - Input tokens
-	- Example: $1 per million tokens
+  - Example: $1 per million tokens
 - Output tokens (incl. reasoning tokens)
-	- Example: $5 per million tokens
+  - Example: $5 per million tokens
 
 ---
-# LLMs "memory"
-- LLMs are *stateless*
-	- Does not remember anything from each prompt-response interaction
-- How to simulate *statefulness*:
-	- Include the entire chat history in the context
-		- Chatbots always do this.
-	- Include a summary of previous chats in the context
-		- Some chatbots probably do this.
-	- Store revelant facts from previous chats in an external database
-		- Give the LLM a tool through which it can query the database if it decides it needs to.
+## LLM "memory"
+- An LLM is *stateless*
+  - Does not remember anything from each prompt-response interaction
+- How they simulate *statefulness*:
+  - Include the entire chat history in the context
+    - Chatbots always do this.
+  - Include a summary of previous chats in the context
+    - Some chatbots probably do this.
+  - Store revelant facts from previous chats in an external database
+    - Give the LLM a tool through which it can query the database if it decides it needs to.
 
 ---
 ## Things context can contain
@@ -237,11 +322,23 @@ All of this is tokenised and has to fit in the context window.
 - Hallucinations
 
 ---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs <!--{.element class="grey"}-->
+- What happens inside an LLM? <!--{.element class="grey"}-->
+- Prompt engineering
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
+
+---
 ## Prompting
 - A **prompt**
-	- The instruction or question you give to a LLM.
+  - The instruction or question you give to a LLM.
 - **Prompt engineering**
-	- Designing your prompt so that the model is more likely to produce a useful answer.
+  - Designing your prompt so that the model is more likely to produce a useful answer.
 
 ---
 ## 1. Give a clear and specific instruction
@@ -283,7 +380,7 @@ Giving the model a role can help establish an appropriate vocabulary, focus and 
 
 > Act as a museum guide. Explain this painting to visitors who know very little about art history.
 
-A role does not give the model genuine professional qualifications. Asking it to “act as a doctor”, for example, does not make its medical advice reliable.
+A role does not give the model genuine professional qualifications. Asking it to “act as a doctor” does not make its medical advice reliable.
 
 ---
 ## 5. Give examples
@@ -300,7 +397,14 @@ If the required style or format is difficult to describe, demonstrate it. This i
 Examples are particularly useful for classification, translation, editing and consistently formatted output.
 
 ---
-## 6. Refine the result through conversation
+## 6. Ask for minimalistic output
+
+> Translate the following sentence from English into Swedish:  
+> “The meeting will commence at approximately noon.”  
+> Output the translated sentence only.
+
+---
+## 7. Refine the result through conversation
 
 The first answer does not have to be final. You can give feedback such as:
 
@@ -319,29 +423,31 @@ Rule of thumb:
 - In-language for language work. 
 
 ---
-## Measuring LLM performance
-![](scoreboard.png) <!--{.element style="width: 75%"}-->
-From https://eist.ed.ac.uk/en/large-language-models
-
----
-## Stochasticity
-- **Deterministic**
-	- Same input → same output
-- **Random**
-	- Same input → randomly different output
-- **Stochastic**
-	- Same input → random but similar output
-
----
 ## Temperature
-- A setting of some LLMs
+- A setting available in some LLMs
 - How creative (= random) the selection of the next token should be
-	- 1 = neutral
-	- <1 = more deteministic
-	- 1+ = more random/creative
+  - 1 = neutral
+  - <1 = more deteministic
+  - 1+ = more random/creative
+
+---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs <!--{.element class="grey"}-->
+- What happens inside an LLM? <!--{.element class="grey"}-->
+- Prompt engineering <!--{.element class="grey"}-->
+- Beyond prompting
+- Customizing an LLM
+- LLMs: a problematic technology?  
 
 ---
 ## Reasoning
+- A feature of some LLMs
+- The LLM generate intermediate text to "prompt itself"
+- Like a person's internal monologue
+- Warning: this burns tokens!
 
 <div class="column">
 
@@ -356,32 +462,21 @@ From https://eist.ed.ac.uk/en/large-language-models
 
 </div>
 
-- The LLM generate intermediate text to "prompt itself"
-- Like a person's internal monologue
-- Warning: this burns tokens!
-
 ---
 ## Tool calling
 1. **The user makes a request.**  
     For example: “What meetings do I have tomorrow?”
 2. **The model selects a suitable tool.**  
     It recognises that it needs access to a calendar rather than relying on its general knowledge.
-3. **The model prepares a tool request.**  
-    It identifies the necessary information, such as the date and the user’s calendar.
-4. **The external tool performs the task.**  
+3. **The model calls the tool and gets its result.**  
     A calendar service retrieves the relevant events and returns the results.
-5. **The model interprets the results.**  
+4. **The model interprets the results.**  
     It turns the calendar data into a clear, natural-language answer for the user.
 
 ---
-## Tool calling
-Purpose of tool calling:
-- Retrieve data or information the model doesn't have (eg. search a database)
-- Perform actions (eg. send an e-mail).
-
-### Model Context Protocol (MCP)
-- A standardised way (an "API", "Application Programming Interface") of making *tools* available to an LLM.
-- You build an LLM-friendly tool by making it available through an *LLM server*.
+## Model Context Protocol (MCP)
+- A standardised way (an "API") of making *tools* available to an LLM.
+- You build an LLM-friendly tool by making it available as an *MCP server*.
 
 ---
 ## Agents
@@ -389,53 +484,66 @@ Purpose of tool calling:
 <div class="column">
 
 - Chatbot:
-	- Responds to a prompt.
-	- Each prompt-response interaction is short.
-	- Has no long-term memory.
+  - Responds to a prompt.
+  - Each prompt-response interaction is short.
+  - Has no long-term memory.
 
 </div>
 <div class="column">
 
 - Agent:
-	- Plans its own steps to achieve a goal
-		- The steps may involve tool calling (searching the web, reading and editing files, consulting a database, using a calculator, sending messages, adding events to a calendar...)
-		- The steps may involve interaction with a human (eg. to ask for permissions).
-	- Typically runs for a long time and/or in a loop.
-	- Can have some form of memory to keep track of earlier actions, information retieved, and progress.
+  - Plans its own steps to achieve a goal.
+    - The steps may involve tool calling or interaction with a human.
+  - Typically runs for a long time and/or in a loop.
+  - Can have some form of memory to keep track of earlier actions, information retrieved, and progress.
 
 </div>
 
 ---
-## Customizing a model
-- Training your own model
-	- Not for you unless you have a data centre in your garage.
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs <!--{.element class="grey"}-->
+- What happens inside an LLM? <!--{.element class="grey"}-->
+- Prompt engineering <!--{.element class="grey"}-->
+- Beyond prompting <!--{.element class="grey"}-->
+- Customizing an LLM
+- LLMs: a problematic technology?  
+
+---
+## Customizing an LLM
+- Training your own
+  - Not for you unless you have a data centre in your garage.
 - Fine-tuning
-	- Simply continue training
-	- Can lead to *catastrophic forgetting*.
+  - Continues the training with more data
+  - Can lead to *catastrophic forgetting* of previously learned stuff.
 - Retrieval-Augmented Generation (RAG)
-- Knowledge graphs
+	- RAG from knowledge graphs
 - Few-shot learning
 
 ---
 ## Retrieval-Augmented Generation (RAG)
-- Adding into the context some externally retrieved info the model needs.
+Adding into the context some externally retrieved info the model needs.
 
 Example
-1. A university creates a RAG system containing its regulations, course descriptions and student handbooks.
+1. A university has a database containing its regulations, course descriptions and student handbooks.
 2. A student asks a chatbot: “How many credits do I need to graduate?”.
-3.
-	- **Either:** the system finds\* the relevant passages in those documents and adds them into the LLM's prompt.
-	- **Or:** the LLM decides to call a *tool* to find the relevant passages, and adds them into its own context.
-4. The LLMs formulates an answer.
+3. **Either:** the system finds\* relevant passages and adds them into the LLM's prompt.  
+  **Or:** the LLM decides to call a tool*\* to find the relevant passages, and adds them into its own context.
+4. The LLM formulates an answer.
 
-\* How? Usually through *document embeddings*.
+\* Typically with the help of *document embeddings*.  
+\** Typically through the MCP protocol.
 
 ---
-## Knowledge graphs
+## RAG from knowledge graphs
 ![](marie-curie.png) <!--{.element style="width: 75%"}-->
 
 ---
 ## Few-shot learning
+
+System prompt:
 > **Comment:** The staff were extremely helpful.  
 > **Classification:** Positive
 > 
@@ -445,9 +553,102 @@ Example
 > **Comment:** The shop closes at six o’clock.  
 > **Classification:** Neutral
 
+User prompt:
 > **Comment:** The product works much better than I expected.  
 > **Classification:**
 
 ---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs <!--{.element class="grey"}-->
+- What happens inside an LLM? <!--{.element class="grey"}-->
+- Prompt engineering <!--{.element class="grey"}-->
+- Beyond prompting <!--{.element class="grey"}-->
+- Customizing an LLM <!--{.element class="grey"}-->
+- LLMs: a problematic technology?  
+
+---
 ## LLMs: a problematic technology?
-> Issues surrounding large language models
+- Ethical issues
+- Economic issues
+- Environmental issues
+- Copyright issues
+
+---
+## Ethical issues
+- LLMs may reproduce stereotypes, prejudices and factual errors found in their training data.
+- Their answers can sound confident even when they are incorrect.
+- They can be used to create misinformation, impersonate people or produce convincing fraudulent messages.
+
+---
+## Economic issues
+- LLMs may reduce demand for existing jobs or change what workers are expected to do.
+- The benefits may also be distributed unevenly.
+  - Only a small number of well-funded companies can afford the computing infrastructure.
+
+---
+## Environmental issues
+- Training and operating LLMs requires powerful data centres.
+  - These consume electricity and require cooling.  
+    → Carbon emissions.
+    → Water consumption.
+- A single request has a relatively small impact.
+  - But millions of people making requests every day  
+    → significant combined demand.
+
+---
+## Copyright issues
+- LLMs are trained on books, websites, images and other copyrighted works.
+  - There is an ongoing debate about whether using this material requires permission or payment.
+- Who — if anyone — owns content created by a machine?
+
+---
+## Responsible use of LLMs
+- Don't use an LLM when another too will do. Examples:
+  - Internet search
+  - Calculation
+  - Translation (?)
+- Disclose your use of LLM
+
+---
+## Agenda for today
+- What is "AI"? <!--{.element class="grey"}-->
+- What is an LLM? <!--{.element class="grey"}-->
+- Accessing and using LLMs <!--{.element class="grey"}-->
+- Describing LLMs <!--{.element class="grey"}-->
+- What happens inside an LLM? <!--{.element class="grey"}-->
+- Prompt engineering <!--{.element class="grey"}-->
+- Beyond prompting <!--{.element class="grey"}-->
+- Customizing an LLM <!--{.element class="grey"}-->
+- LLMs: a problematic technology? <!--{.element class="grey"}-->
+
+---
+## Recommended reading
+'Developing AI literacy for translation'  
+https://paperhive.org/documents/items/jpQw4KNpFOw
+- Chapter 6: Understanding LLMs
+- Chapter 12: Prompting
+
+![book cover](dal.png)
+
+---
+## Recommended reading
+‘Künstliche Intelligenz verstehen: Eine spielerische Einführung’  
+https://www.rheinwerk-verlag.de/kuenstliche-intelligenz-verstehen-eine-spielerische-einfuehrung/
+- Subchapter 14.8: Transformers
+
+![book cover](../lt4/kiv.png)
+
+---
+## Recommended reading
+- Cohere LLM University  
+  https://cohere.com/llmu
+
+- IBM Guide to AI  
+  https://www.ibm.com/think/topics/ai-guide
+
+---
+## That’s it, see you next week!
+

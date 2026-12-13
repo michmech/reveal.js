@@ -121,6 +121,7 @@ code {
 pre {
   background-color: #f6f6f6;
   padding: 10px;
+  margin: 0px;
 }
 
 blockquote {
@@ -136,6 +137,12 @@ blockquote h2 {
   font-weight: normal;
   font-size: 1.1em;
 }
+blockquote > *:first-child {
+  margin-top: 0px;
+}
+blockquote > *:last-child {
+  margin-bottom: 0px;
+}
 
 div.small {
   font-size: 0.8em;
@@ -145,11 +152,18 @@ div.small {
 table {
   font: inherit;
   margin: 1em 0;
+  border-collapse: collapse;
+}
+table th {
+  padding-top: 0.5em !important;
+  padding-right: 1.5em !important;
+  padding-bottom: 0.5em !important;
+  background-color: #eeeeee;
 }
 table td {
-  padding-top: 0.5em;
-  padding-right: 1.5em;
+  padding-top: 0.5em !important;
+  padding-right: 1.5em !important;
 }
 table td:last-child {
-  padding-right: 0;
+  padding-right: 0 !important;
 }
