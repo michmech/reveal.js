@@ -18,7 +18,7 @@ A dive into NLP and AI
 
 6. (LT3) Introduction to Natural Language Processing (NLP): tagging, parsing and more <!--{.element class="grey"}-->
 7. (LT4) Introduction to language modelling: n-grams, neural networks, embeddings <!--{.element class="grey"}-->
-8. <span class="hilite">**(LT5) Large Language Models (LLMs)**</span>
+8. (LT5) Large Language Models (LLMs) <!--{.element class="grey"}-->
 
 Multilingual software
 
@@ -218,6 +218,7 @@ You have deleted ___ files.
 - ‘Accessibility on the web’  
   https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility
 
+---
 ## Recommended reading
 Chapters 11, 12 of ‘An Ríomhaire Ilteangach’ [The Multilingual Computer]  
 http://arit.lexiconista.com/arit/
