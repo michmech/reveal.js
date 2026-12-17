@@ -4,6 +4,9 @@ Interface design lecture 1
 
 ---
 ## We are here
+
+<div style="font-size: 90%">
+
 0. Introductory lecture <!--{.element class="grey"}-->
 
 Foundational technologies
@@ -30,35 +33,27 @@ Finishing up
 11. Revision of lectures 1 – 5: Foundational technologies
 12. Revision of lectures 6 – 8: NLP and AI
 
+</div>
+
 ---
 ## Agenda for today
 
-<div class="column">
-
 - Understanding user interfaces
-  - What's a user interface?
   - Principles of user interface design
-  - Trends in user interface design
   - Responsive design
   - User Experience (UX)
   - Accessibility
-
-</div>
-<div class="column">
-
 - Software localisation
   - Globalisation, internationalisation, localisation 
   - The concept of ‘locale’.
   - The challenges of translating on-screen text
 
-</div>
-
 ---
 ## A short history of user interfaces
 1. Command-line interfaces
 2. Graphical user interfaces (GUI)
-  - mouse, point-and-click
-  - touch, gestures
+    - mouse, point-and-click
+    - touch, gestures
 3. Chat interfaces
 
 ---
@@ -75,17 +70,69 @@ Finishing up
 - Flat Design, Material Design, ...
 
 ---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design
+  - User Experience (UX)
+  - Accessibility
+- Software localisation
+  - Globalisation, internationalisation, localisation 
+  - The concept of ‘locale’.
+  - The challenges of translating on-screen text
+
+---
 ## Responsive design
-- One UI for different screen sizes
+One UI for different screen sizes
+
+![](logainm1.png) <!--{.element class="framed" style="height: 55vh"}--> &nbsp;
+![](logainm2.png) <!--{.element class="framed" style="height: 55vh"}-->
+
+---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX)
+  - Accessibility
+- Software localisation
+  - Globalisation, internationalisation, localisation 
+  - The concept of ‘locale’.
+  - The challenges of translating on-screen text
 
 ---
 ## User Experience (UX)
+
+<div class="column">
+
 - Graphics design and interaction design for usability, ergonomics, ease of use, user-friendliness...
   - *Dark patterns*
 - Starts from a mental model of the users
   - what they want/need, what they know, how much time/attention they have...
   - *personas*: fictional characters representing typical users
   - *use-cases*: scenarios representing the users’ typical goals, needs and processes
+
+</div>
+<div class="column">
+
+![](citeal.png) <!--{.element style="height: 55vh"}-->
+
+</div>
+
+---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX) <!--{.element class="grey"}-->
+  - Accessibility
+- Software localisation
+  - Globalisation, internationalisation, localisation 
+  - The concept of ‘locale’.
+  - The challenges of translating on-screen text
 
 ---
 ## Accessibility
@@ -99,12 +146,38 @@ Finishing up
   - https://www.w3.org/WAI/standards-guidelines/wcag/
 
 ---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX) <!--{.element class="grey"}-->
+  - Accessibility <!--{.element class="grey"}-->
+- Software localisation
+  - Globalisation, internationalisation, localisation 
+  - The concept of ‘locale’.
+  - The challenges of translating on-screen text
+
+---
 ## Side quest: interfaces for humans, interfaces for machines
 - Interfaces for humans
   - UI, GUI...
 - Interfaces for machines
   - API (Application Programming Interface)
   - MCP (Model Context Protocol)
+
+---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX) <!--{.element class="grey"}-->
+  - Accessibility <!--{.element class="grey"}-->
+- Software localisation
+  - Globalisation, internationalisation, localisation 
+  - The concept of ‘locale’.
+  - The challenges of translating on-screen text
 
 ---
 ## Software that travels
@@ -128,8 +201,42 @@ Finishing up
 
 ---
 ## Internationalisation features in Microsoft Windows
+
+![](windows.png) <!--{.element style="height: 75vh"}-->
+
+---
 ## Internationalisation features in Ubuntu Linux
+
+![](ubuntu.png) <!--{.element style="height: 75vh"}-->
+
+---
 ## Internationalisation features in Libre Office
+
+![](libre.png) <!--{.element style="height: 75vh"}-->
+
+---
+## Changing your UI language
+- The "traditional" approach:
+  - The localised software (eg. German version of Microsoft Word) is a separate product
+- The "modern" approach:
+  - Language switching is a feature of the (one, internationalised) product
+  - May require downloading a "language pack" from the Internet
+- The "invisible" approach:
+  - App follows the language setting of the operating system
+  - In practice, this results in a mix of languages on your screen
+
+---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX) <!--{.element class="grey"}-->
+  - Accessibility <!--{.element class="grey"}-->
+- <span class="grey">Software localisation</span>
+  - Globalisation, internationalisation, localisation <!--{.element class="grey"}-->
+  - The concept of ‘locale’.
+  - The challenges of translating on-screen text
 
 ---
 ## Locale
@@ -168,18 +275,22 @@ Finishing up
 - https://cldr.unicode.org/
 
 ---
-## Changing your UI language
-- The "traditional" approach:
-  - The localised software (eg. German version of Microsoft Word) is a separate product
-- The "modern" approach:
-  - Language switching is a feature of the (one, internationalised) product
-  - May require downloading a "language pack" from the Internet
-- The "invisible" approach:
-  - App follows the language setting of the operating system
-  - In practice, this results in a mix of languages on your screen
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX) <!--{.element class="grey"}-->
+  - Accessibility <!--{.element class="grey"}-->
+- <span class="grey">Software localisation</span>
+  - Globalisation, internationalisation, localisation <!--{.element class="grey"}-->
+  - The concept of ‘locale’. <!--{.element class="grey"}-->
+  - The challenges of translating on-screen text
 
 ---
 ## Truncation and misalignment due to text length
+
+![](12-01.gif) <!--{.element style="height: 65vh"}-->
 
 ---
 ## Text concatenation
@@ -210,6 +321,21 @@ You have deleted ___ files.
 
 ---
 ## Translating yes/no dialog boxes
+
+![](12-03.gif) <!--{.element style="height: 35vh"}-->
+
+---
+## Agenda for today
+
+- <span class="grey">Understanding user interfaces</span>
+  - Principles of user interface design <!--{.element class="grey"}-->
+  - Responsive design <!--{.element class="grey"}-->
+  - User Experience (UX) <!--{.element class="grey"}-->
+  - Accessibility <!--{.element class="grey"}-->
+- <span class="grey">Software localisation</span>
+  - Globalisation, internationalisation, localisation <!--{.element class="grey"}-->
+  - The concept of ‘locale’. <!--{.element class="grey"}-->
+  - The challenges of translating on-screen text <!--{.element class="grey"}-->
 
 ---
 ## Recommended reading
