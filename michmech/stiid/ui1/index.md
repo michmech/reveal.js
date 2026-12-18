@@ -86,7 +86,12 @@ Finishing up
 ## Responsive design
 One UI for different screen sizes
 
-![](logainm1.png) <!--{.element class="framed" style="height: 55vh"}--> &nbsp;
+![](logainm1.png) <!--{.element class="framed" style="height: 55vh"}-->
+
+---
+## Responsive design
+One UI for different screen sizes
+
 ![](logainm2.png) <!--{.element class="framed" style="height: 55vh"}-->
 
 ---
@@ -352,4 +357,4 @@ http://arit.lexiconista.com/arit/
 ![book cover](../lt1/arit.webp)
 
 ---
-## That’s it, see you next week!
+## That’s it, see you ~~next week~~ in January!
